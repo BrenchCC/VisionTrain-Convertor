@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "visiontrain-converter"
+version = "0.1.0"
+description = "Convert VisionTrain annotations to COCO, YOLO, and semantic segmentation datasets"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "Pillow>=9.5",
+    "pycocotools>=2.0.7",
+    "tqdm>=4.65",
+]
+
+[project.scripts]
+visiontrain-converter = "visiontrain_converter.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["visiontrain_converter*"]
